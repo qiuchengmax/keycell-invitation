@@ -1,0 +1,15 @@
+# 微信开发者工具
+miniprogram_npm/
+
+# 依赖
+node_modules/
+
+# 临时文件
+*.tmp
+*.log
+
+# 开发工具
+.workbuddy/
+
+# 本地配置（如有）
+project.private.config.json

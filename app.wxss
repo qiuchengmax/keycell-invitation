@@ -1,0 +1,46 @@
+/**
+ * 伯韬&旗赛 5周年庆邀请函 - 全局样式
+ * 主题色系：红金庆典
+ */
+
+/* 全局字体 */
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background-color: #FDF5F5;
+  color: #2C1810;
+  box-sizing: border-box;
+}
+
+/* 品牌色变量（红金庆典主题） */
+page {
+  --brand-primary: #C62828;
+  --brand-dark: #7B1818;
+  --brand-light: #EF5350;
+  --brand-gradient-start: #7B1818;
+  --brand-gradient-end: #C62828;
+  --brand-accent: #D4A74A;
+  --text-primary: #2C1810;
+  --text-secondary: #6B4C3B;
+  --text-light: #A0806E;
+  --bg-light: #FDF5F5;
+  --bg-card: #FFFFFF;
+  --border-light: #F0E6DE;
+}
+
+/* 常用工具类 */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

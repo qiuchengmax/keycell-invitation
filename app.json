@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#7B1818",
+    "navigationBarTitleText": "伯韬&旗赛 · 5周年庆",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FDF5F5",
+    "backgroundTextStyle": "light"
+  },
+  "cloud": true,
+
+"lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

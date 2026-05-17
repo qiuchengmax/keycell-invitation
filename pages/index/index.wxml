@@ -1,0 +1,299 @@
+<!-- 旗赛生物邀请函 - 首页 -->
+<view class="page-wrapper">
+
+  <!-- ===== 顶部装饰粒子 ===== -->
+  <view class="decoration-particles">
+    <view class="particle p1"></view>
+    <view class="particle p2"></view>
+    <view class="particle p3"></view>
+    <view class="particle p4"></view>
+  </view>
+
+  <!-- ===== 英雄区域 ===== -->
+  <view class="hero-section {{showContent ? 'fade-in' : ''}}">
+    <view class="hero-bg"></view>
+
+    <!-- 装饰圆 -->
+    <view class="hero-circle c1"></view>
+    <view class="hero-circle c2"></view>
+    <view class="hero-circle c3"></view>
+
+    <view class="hero-inner">
+      <!-- 五周年徽章 -->
+      <view class="anniversary-badge">
+        <text class="anniversary-num">5</text>
+        <text class="anniversary-text">周 年 庆</text>
+      </view>
+
+      <!-- 邀请文本 -->
+      <view class="invitation-label">— 邀 请 函 —</view>
+
+      <!-- 活动标题 -->
+      <text class="hero-title">{{event.title}}</text>
+
+      <!-- 年会标语 -->
+      <text class="hero-slogan">{{slogan}}</text>
+
+      <!-- 装饰分割线 -->
+      <view class="hero-divider">
+        <view class="divider-line"></view>
+        <view class="divider-diamond"></view>
+        <view class="divider-line"></view>
+      </view>
+
+      <!-- 主题标语 -->
+      <text class="hero-quote">致初心 · 敬未来 · 共赴下一个五年</text>
+    </view>
+
+    <!-- 底部波纹 -->
+    <view class="hero-wave">
+      <view class="wave wave-1"></view>
+      <view class="wave wave-2"></view>
+    </view>
+  </view>
+
+  <!-- ===== 倒计时卡 ===== -->
+  <view class="countdown-card {{showContent ? 'slide-up' : ''}}">
+    <view class="countdown-title">距活动开始</view>
+    <view class="countdown-grid">
+      <view class="countdown-item">
+        <view class="countdown-num">{{countdown.days}}</view>
+        <text class="countdown-label">天</text>
+      </view>
+      <view class="countdown-colon">:</view>
+      <view class="countdown-item">
+        <view class="countdown-num">{{countdown.hours}}</view>
+        <text class="countdown-label">时</text>
+      </view>
+      <view class="countdown-colon">:</view>
+      <view class="countdown-item">
+        <view class="countdown-num">{{countdown.minutes}}</view>
+        <text class="countdown-label">分</text>
+      </view>
+      <view class="countdown-colon">:</view>
+      <view class="countdown-item">
+        <view class="countdown-num">{{countdown.seconds}}</view>
+        <text class="countdown-label">秒</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 公司风采 ===== -->
+  <view class="section-card gallery-card {{showContent ? 'slide-up' : ''}}">
+    <view class="section-header">
+      <text class="section-title">公司风采</text>
+    </view>
+    <view class="gallery-grid">
+      <image class="gallery-img" src="/images/biotower-building.jpg" mode="aspectFill" />
+      <image class="gallery-img" src="/images/qisai-building.jpg" mode="aspectFill" />
+      <image class="gallery-img" src="/images/lab-1.jpg" mode="aspectFill" />
+      <image class="gallery-img" src="/images/lab-2.jpg" mode="aspectFill" />
+      <image class="gallery-img" src="/images/lab-3.jpg" mode="aspectFill" />
+    </view>
+  </view>
+
+  <!-- ===== 活动详情 ===== -->
+  <view class="section-card {{showContent ? 'slide-up' : ''}}">
+    <view class="section-header">
+      <view class="section-icon-box">
+        <text class="section-icon">📅</text>
+      </view>
+      <text class="section-title">活动详情</text>
+    </view>
+
+    <view class="info-list">
+      <!-- 日期 -->
+      <view class="info-item">
+        <view class="info-icon-wrap">
+          <text class="info-icon-text">📌</text>
+        </view>
+        <view class="info-content">
+          <text class="info-value">{{event.date}}（{{event.weekDay}}）</text>
+          <text class="info-label">活动日期</text>
+        </view>
+      </view>
+
+      <!-- 时间 -->
+      <view class="info-item">
+        <view class="info-icon-wrap">
+          <text class="info-icon-text">⏰</text>
+        </view>
+        <view class="info-content">
+          <text class="info-value">{{event.time}}</text>
+          <text class="info-label">活动时间</text>
+        </view>
+      </view>
+
+      <!-- 公司地址 -->
+      <view class="info-item" bindtap="openCompanyLocation">
+        <view class="info-icon-wrap">
+          <text class="info-icon-text">🏢</text>
+        </view>
+        <view class="info-content">
+          <text class="info-value"><text style="font-size:24rpx;font-weight:600;padding:4rpx 14rpx;border-radius:8rpx;margin-right:12rpx;background:#E8F5E9;color:#2E7D32;border:1px solid #A5D6A7;">参观</text>旗赛生物</text>
+          <text class="info-label">{{event.companyAddress}} 点击导航 →</text>
+        </view>
+      </view>
+
+      <!-- 就餐地址 -->
+      <view class="info-item" bindtap="openDiningLocation">
+        <view class="info-icon-wrap">
+          <text class="info-icon-text">🍽️</text>
+        </view>
+        <view class="info-content">
+          <text class="info-value"><text style="font-size:24rpx;font-weight:600;padding:4rpx 14rpx;border-radius:8rpx;margin-right:12rpx;background:#FFF3E0;color:#E65100;border:1px solid #FFCC80;">宴会</text>{{event.diningName}}</text>
+          <text class="info-label">{{event.diningAddress}} 点击导航 →</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 关于5周年庆 ===== -->
+  <view class="section-card {{showContent ? 'slide-up' : ''}}">
+    <view class="section-header">
+      <view class="section-icon-box">
+        <text class="section-icon">🎯</text>
+      </view>
+      <text class="section-title">关于5周年庆</text>
+    </view>
+    <view class="about-content">
+      <text class="about-text">
+        诚挚邀请您莅临伯韬生物 & 旗赛生物「五周年庆」。五年风雨兼程，我们深耕生物医药科研服务与细胞生物学领域，从初创到行业标杆，每一步成长都离不开您的支持与信任。值此五周年之际，我们期待与您携手共拓更加广阔的未来。
+      </text>
+      <view class="about-highlights">
+        <view class="highlight-tag">五周年庆典</view>
+        <view class="highlight-tag">感恩同行</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 会议议程 ===== -->
+  <view class="section-card {{showContent ? 'slide-up' : ''}}">
+    <view class="section-header">
+      <view class="section-icon-box">
+        <text class="section-icon">📋</text>
+      </view>
+      <text class="section-title">5周年庆流程</text>
+    </view>
+
+    <view class="agenda-list">
+      <view class="agenda-item" wx:for="{{agenda}}" wx:key="index" wx:for-index="i">
+        <!-- 时间轴竖线 -->
+        <view class="agenda-timeline">
+          <view class="timeline-dot type-{{item.type}}"></view>
+          <view class="timeline-line" wx:if="{{i < agenda.length - 1}}"></view>
+        </view>
+
+        <!-- 内容卡片 -->
+        <view class="agenda-content">
+          <view class="agenda-time" wx:if="{{item.time}}">{{item.time}}</view>
+          <view class="agenda-title {{item.type === 'sign' || item.type === 'break' || item.type === 'lunch' ? 'agenda-simple' : ''}}">{{item.title}}</view>
+          <text class="agenda-subtitle" wx:if="{{item.subtitle}}">{{item.subtitle}}</text>
+          <text class="agenda-speaker" wx:if="{{item.speaker}}">— {{item.speaker}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 报名参会 ===== -->
+  <view class="rsvp-section {{showContent ? 'slide-up' : ''}}">
+    <!-- 背景装饰 -->
+    <view class="rsvp-bg"></view>
+
+    <view class="rsvp-inner">
+      <view class="rsvp-badge">RSVP</view>
+      <text class="rsvp-title">报名参会</text>
+      <text class="rsvp-desc">席位有限，请尽早确认。完成报名后我们将为您预留专属席位及伴手礼。</text>
+
+      <!-- 报名表单 -->
+      <view class="rsvp-form">
+        <view class="rsvp-form-item">
+          <text class="rsvp-form-label">姓名 <text class="form-required">*</text></text>
+          <input class="rsvp-form-input" placeholder="请输入您的姓名" value="{{form.name}}" bindinput="onNameInput" />
+        </view>
+        <view class="rsvp-form-item">
+          <text class="rsvp-form-label">电话 <text class="form-required">*</text></text>
+          <input class="rsvp-form-input" type="number" maxlength="11" placeholder="请输入您的手机号" value="{{form.phone}}" bindinput="onPhoneInput" />
+        </view>
+        <view class="rsvp-form-item">
+          <text class="rsvp-form-label">人数 <text class="form-required">*</text></text>
+          <input class="rsvp-form-input" type="number" placeholder="请输入参会人数" value="{{form.count}}" bindinput="onCountInput" />
+        </view>
+        <view class="rsvp-form-item">
+          <text class="rsvp-form-label">单位</text>
+          <input class="rsvp-form-input" placeholder="请输入您的单位/机构" value="{{form.company}}" bindinput="onCompanyInput" />
+        </view>
+      </view>
+
+      <!-- 提交按钮 / 已报名 -->
+      <button class="rsvp-btn" bindtap="submitRSVP" wx:if="{{!rsvpSubmitted}}">
+        <text class="rsvp-btn-text">立即报名 →</text>
+      </button>
+      <view class="registered-badge" wx:if="{{rsvpSubmitted}}">
+        <text class="registered-icon">✓</text>
+        <text class="registered-text">已报名成功</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 关注我们 ===== -->
+  <view class="section-card {{showContent ? 'slide-up' : ''}}">
+    <view class="section-header">
+      <view class="section-icon-box">
+        <text class="section-icon">📱</text>
+      </view>
+      <text class="section-title">关注我们</text>
+    </view>
+
+    <view style="display:flex; justify-content:space-around; padding:20rpx 0 10rpx;">
+      <view style="display:flex; flex-direction:column; align-items:center;">
+        <image src="/images/biotower-qrcode.jpg" style="width:200rpx;height:200rpx;border-radius:12rpx;" mode="aspectFit" show-menu-by-longpress="{{true}}" />
+        <text style="font-size:24rpx; color:#666; margin-top:10rpx;">伯韬生物</text>
+      </view>
+      <view style="display:flex; flex-direction:column; align-items:center;">
+        <image src="/images/keycell-qrcode.jpg" style="width:200rpx;height:200rpx;border-radius:12rpx;" mode="aspectFit" show-menu-by-longpress="{{true}}" />
+        <text style="font-size:24rpx; color:#666; margin-top:10rpx;">旗赛生物</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 公司信息 ===== -->
+  <view class="footer-section {{showContent ? 'fade-in' : ''}}">
+    <!-- 品牌标识 -->
+    <view class="footer-brand">
+      <text class="footer-brand-name">{{company.brands}}</text>
+    </view>
+
+    <text class="footer-slogan">风雨5年相伴，携手共拓未来</text>
+    <view class="footer-divider"></view>
+
+    <view class="footer-address">
+      <text class="footer-addr-icon">📍</text>
+      <view class="footer-addr-text">
+        <text class="footer-addr-label">公司地址</text>
+        <text>湖北省武汉市江夏区豹澥街道高科园三路9号武汉精准医疗产业基地北区-11栋3层</text>
+        <button class="footer-addr-btn" bindtap="openCompanyLocation">🗺️ 高德地图导航</button>
+      </view>
+    </view>
+
+    <view class="footer-copyright">
+      <text class="copyright-text">© 2026 伯韬生物 & 旗赛生物. All rights reserved.</text>
+    </view>
+  </view>
+
+  <!-- ===== 顶部返回/分享栏（自定义导航） ===== -->
+  <view class="custom-nav">
+    <view class="nav-back" bindtap="onBack">
+      <text class="nav-back-icon">‹</text>
+    </view>
+    <button class="nav-share" open-type="share">
+      <text class="nav-share-icon">⋯</text>
+    </button>
+  </view>
+
+  <!-- ===== 背景音乐按钮 ===== -->
+  <view class="music-toggle {{musicPlaying ? 'playing' : ''}}" bindtap="toggleMusic">
+    <text>{{musicPlaying ? '⏸️' : '🎵'}}</text>
+  </view>
+
+</view>

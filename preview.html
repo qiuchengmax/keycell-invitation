@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>伯韬&旗赛 · 5周年庆邀请函</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+      background: #E8DDD5;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 20px 0;
+    }
+
+    .phone-frame {
+      width: 375px;
+      min-height: 812px;
+      background: linear-gradient(180deg, #7B1818 0%, #FDF5F5 45%, #FDF5F5 100%);
+      border-radius: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.08);
+      overflow: hidden;
+      position: relative;
+      padding-bottom: 20px;
+    }
+
+    .status-bar {
+      height: 44px;
+      background: #7B1818;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      color: rgba(255,255,255,0.9);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-time { font-size: 14px; font-weight: 700; }
+    .status-icons { display: flex; gap: 6px; font-size: 12px; }
+
+    .nav-bar {
+      height: 44px;
+      background: #7B1818;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 16px;
+    }
+    .nav-title {
+      font-size: 15px;
+      color: #FFFFFF;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    .content { position: relative; }
+
+    .particles {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.06;
+    }
+    .p1 { width: 140px; height: 140px; background: #EF5350; top: -30px; right: -40px; }
+    .p2 { width: 100px; height: 100px; background: #D4A74A; top: 180px; left: -40px; }
+    .p3 { width: 70px; height: 70px; background: #C62828; bottom: 300px; right: 20px; }
+    .p4 { width: 50px; height: 50px; background: #EF5350; top: 55%; left: 20%; }
+
+    .hero {
+      position: relative;
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 25px 30px 45px;
+      overflow: hidden;
+      animation: fadeIn 0.8s ease-out;
+    }
+    .hero-bg {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(135deg, #6B0F0F 0%, #9B1D1D 30%, #C62828 55%, #D43838 80%, #E53935 100%);
+      z-index: -2;
+    }
+    .hero-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,215,0,0.06);
+      z-index: -1;
+    }
+    .hc1 {
+      width: 260px; height: 260px;
+      top: -50px; right: -60px;
+      background: radial-gradient(circle, rgba(212,167,74,0.1) 0%, transparent 70%);
+    }
+    .hc2 {
+      width: 180px; height: 180px;
+      bottom: 20px; left: -40px;
+      background: radial-gradient(circle, rgba(229,57,53,0.08) 0%, transparent 70%);
+    }
+    .hc3 {
+      width: 100px; height: 100px;
+      top: 150px; right: 30px;
+      background: radial-gradient(circle, rgba(212,167,74,0.06) 0%, transparent 70%);
+    }
+
+    .anniversary-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 16px;
+      background: linear-gradient(135deg, rgba(212,167,74,0.18), rgba(255,215,0,0.1));
+      border: 1.5px solid rgba(212,167,74,0.35);
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .anniv-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFD700;
+      letter-spacing: 1px;
+    }
+    .anniv-text {
+      font-size: 11px;
+      color: rgba(255,215,0,0.7);
+      letter-spacing: 2px;
+      font-weight: 500;
+    }
+
+    .brand-badge {
+      padding: 4px 18px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .brand-badge span {
+      font-size: 12px;
+      color: #F5C56E;
+      letter-spacing: 2px;
+      font-weight: 500;
+    }
+
+    .invite-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 6px;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-align: center;
+      line-height: 1.4;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 10px rgba(0,0,0,0.2);
+      margin-bottom: 18px;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .hero-slogan {
+      font-size: 17px;
+      font-weight: 600;
+      color: #FFD700;
+      text-align: center;
+      letter-spacing: 2px;
+      text-shadow: 0 1px 8px rgba(255,215,0,0.25);
+      margin-bottom: 14px;
+      padding: 6px 20px;
+      background: rgba(212,167,74,0.08);
+      border-radius: 30px;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .div-line {
+      width: 30px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,215,0,0.35), transparent);
+    }
+    .div-diamond {
+      width: 6px; height: 6px;
+      background: #D4A74A;
+      transform: rotate(45deg);
+      margin: 0 8px;
+      box-shadow: 0 0 8px rgba(212,167,74,0.5);
+    }
+
+    .hero-quote {
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 3px;
+      font-weight: 300;
+    }
+
+    .wave-area {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 30px;
+      z-index: 3;
+      overflow: hidden;
+    }
+    .wave-area svg {
+      position: absolute;
+      bottom: 0;
+      width: 200%;
+      height: 100%;
+    }
+
+    .countdown-card {
+      margin: -20px 16px 16px;
+      padding: 18px 16px;
+      background: linear-gradient(135deg, #FFFDF5, #FFF8E1);
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(123,24,24,0.1);
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: slideUp 0.6s ease-out;
+    }
+    .cd-title {
+      font-size: 12px;
+      color: #6B4C3B;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    .cd-grid {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .cd-item { display: flex; flex-direction: column; align-items: center; }
+    .cd-num {
+      width: 44px; height: 50px;
+      line-height: 50px;
+      text-align: center;
+      background: linear-gradient(135deg, #7B1818, #C62828);
+      border-radius: 8px;
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+      font-family: 'DIN', monospace;
+      box-shadow: 0 2px 8px rgba(123,24,24,0.25);
+    }
+    .cd-label {
+      font-size: 10px;
+      color: #6B4C3B;
+      margin-top: 4px;
+    }
+    .cd-colon {
+      font-size: 20px;
+      font-weight: 700;
+      color: #C62828;
+      margin-top: -8px;
+    }
+
+    /* ===== 公司风采 ===== */
+    .gallery-card {
+      margin: 0 16px 14px;
+      padding: 16px 16px 20px;
+      background: #FFFFFF;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(123,24,24,0.05);
+      animation: slideUp 0.6s ease-out;
+      animation-delay: 0.15s;
+      animation-fill-mode: both;
+    }
+    .gallery-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .gallery-icon-box {
+      width: 30px; height: 30px;
+      background: linear-gradient(135deg, #FCE4E4, #FFCDD2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      font-size: 16px;
+    }
+    .gallery-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #2C1810;
+      letter-spacing: 0.5px;
+    }
+    .gallery-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      width: 100%;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.15));
+      pointer-events: none;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .card {
+      margin: 0 16px 14px;
+      padding: 20px 18px;
+      background: #FFFFFF;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(123,24,24,0.05);
+      animation: slideUp 0.6s ease-out;
+      animation-fill-mode: both;
+    }
+    .card:nth-child(2) { animation-delay: 0.1s; }
+    .card:nth-child(3) { animation-delay: 0.2s; }
+    .card:nth-child(4) { animation-delay: 0.3s; }
+    .card:nth-child(5) { animation-delay: 0.4s; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .card-icon-box {
+      width: 30px; height: 30px;
+      background: linear-gradient(135deg, #FCE4E4, #FFCDD2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      font-size: 16px;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #2C1810;
+      letter-spacing: 0.5px;
+    }
+
+    .info-list { display: flex; flex-direction: column; gap: 10px; }
+    .info-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 14px;
+      background: #FDF5F5;
+      border-radius: 10px;
+    }
+    .info-icon {
+      width: 30px; height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+    .info-content { flex: 1; }
+    .info-val { font-size: 14px; font-weight: 500; color: #2C1810; }
+    .info-label { font-size: 11px; color: #A0806E; margin-top: 2px; }
+    .info-item.loc { cursor: pointer; }
+
+    .about-text {
+      font-size: 13px;
+      color: #6B4C3B;
+      line-height: 1.8;
+      text-align: justify;
+      margin-bottom: 12px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      padding: 4px 14px;
+      background: linear-gradient(135deg, #FCE4E4, #FFCDD2);
+      border-radius: 16px;
+      font-size: 12px;
+      color: #C62828;
+      font-weight: 500;
+    }
+
+    .agenda { display: flex; flex-direction: column; }
+    .agenda-item { display: flex; margin-bottom: 0; }
+    .agenda-tl {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 20px;
+      flex-shrink: 0;
+      padding-top: 4px;
+    }
+    .tl-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #C62828;
+      border: 3px solid #FFCDD2;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .tl-dot.speech, .tl-dot.talk, .tl-dot.panel { background: #7B1818; border-color: #EF9A9A; }
+    .tl-dot.award, .tl-dot.launch { background: #D4A74A; border-color: #FFE082; box-shadow: 0 0 0 3px rgba(212,167,74,0.15); }
+    .tl-dot.break, .tl-dot.sign, .tl-dot.lunch { background: #A0806E; border-color: #E8DDD5; }
+    .tl-dot.perform, .tl-dot.dinner, .tl-dot.lottery { background: #E53935; border-color: #FFCDD2; }
+    .tl-dot.end { background: #7B1818; border-color: #EF9A9A; }
+
+    .tl-line {
+      width: 2px;
+      flex: 1;
+      background: linear-gradient(180deg, #FFCDD2 0%, #F0E6DE 100%);
+      min-height: 16px;
+    }
+    .agenda-c {
+      flex: 1;
+      padding: 4px 0 18px 12px;
+    }
+    .agenda-time { font-size: 11px; color: #A0806E; font-weight: 500; margin-bottom: 3px; }
+    .agenda-title { font-size: 14px; font-weight: 600; color: #2C1810; }
+    .agenda-title.simple { color: #6B4C3B; font-weight: 500; }
+    .agenda-sub { font-size: 12px; color: #6B4C3B; margin-top: 2px; }
+    .agenda-spk { font-size: 11px; color: #C62828; margin-top: 2px; }
+
+    .guest-list { display: flex; flex-direction: column; gap: 10px; }
+    .guest-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 14px;
+      background: #FDF5F5;
+      border-radius: 10px;
+    }
+    .guest-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #C62828, #E53935);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      flex-shrink: 0;
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .guest-name { font-size: 14px; font-weight: 600; color: #2C1810; }
+    .guest-title { font-size: 12px; color: #6B4C3B; margin-top: 2px; }
+
+    .rsvp-section {
+      margin: 0 16px 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      animation: slideUp 0.6s ease-out 0.5s both;
+    }
+    .rsvp-bg {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(135deg, #7B1818 0%, #C62828 50%, #D43838 100%);
+    }
+    .rsvp-inner {
+      position: relative;
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 1;
+    }
+    .rsvp-badge {
+      padding: 3px 16px;
+      border: 1px solid rgba(212,167,74,0.4);
+      border-radius: 16px;
+      font-size: 11px;
+      color: #FFD700;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    .rsvp-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    .rsvp-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .rsvp-btn {
+      width: 180px; height: 46px;
+      line-height: 46px;
+      background: linear-gradient(135deg, #FFD700, #D4A74A);
+      border-radius: 23px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      color: #7B1818;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      transition: transform 0.15s;
+    }
+    .rsvp-btn:active { transform: scale(0.96); }
+    .rsvp-form {
+      width: 100%;
+      margin-top: 8px;
+    }
+    .rsvp-form-item {
+      margin-bottom: 12px;
+    }
+    .rsvp-form-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 6px;
+      display: block;
+      font-weight: 500;
+    }
+    .rsvp-form-label .form-required {
+      color: #FFD700;
+    }
+    .rsvp-form-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      font-size: 14px;
+      color: #FFFFFF;
+      outline: none;
+      box-sizing: border-box;
+    }
+    .rsvp-form-input::placeholder {
+      color: rgba(255,255,255,0.4);
+    }
+    .rsvp-form-input:focus {
+      border-color: #FFD700;
+      background: rgba(255,255,255,0.18);
+    }
+    /* ===== 音乐控制按钮 ===== */
+    .music-toggle {
+      position: fixed;
+      bottom: 30px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(123,24,24,0.85);
+      border: none;
+      color: #FFD700;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(6px);
+    }
+    .music-toggle:hover {
+      transform: scale(1.1);
+    }
+    .music-toggle.playing {
+      animation: musicPulse 2s infinite;
+    }
+    @keyframes musicPulse {
+      0%, 100% { box-shadow: 0 4px 16px rgba(123,24,24,0.4); }
+      50% { box-shadow: 0 4px 24px rgba(212,167,74,0.5); }
+    }
+    .registered-badge {
+      display: flex;
+      align-items: center;
+      padding: 8px 20px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      border: 1px solid rgba(255,215,0,0.3);
+    }
+    .registered-check {
+      width: 22px; height: 22px;
+      line-height: 22px;
+      text-align: center;
+      background: #FFD700;
+      border-radius: 50%;
+      font-size: 13px;
+      color: #7B1818;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+    .registered-text { font-size: 14px; color: #FFFFFF; font-weight: 500; }
+
+    .contact-list { display: flex; flex-direction: column; gap: 2px; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 10px;
+      border-radius: 10px;
+    }
+    .contact-item:active { background: #FDF5F5; }
+    .c-icon {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+    .c-detail { flex: 1; }
+    .c-label { font-size: 11px; color: #A0806E; }
+    .c-value { font-size: 14px; font-weight: 500; color: #2C1810; }
+    .c-action {
+      font-size: 12px;
+      color: #C62828;
+      font-weight: 500;
+      padding: 4px 14px;
+      background: #FCE4E4;
+      border-radius: 16px;
+      flex-shrink: 0;
+    }
+    .contact-person {
+      margin-top: 12px;
+      padding: 12px;
+      background: #FDF5F5;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 13px;
+      color: #6B4C3B;
+    }
+    .contact-person strong { color: #2C1810; font-weight: 600; }
+
+    .footer-card {
+      margin: 0 16px 14px;
+      padding: 24px 18px 20px;
+      background: #FFFFFF;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(123,24,24,0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 0.8s ease-out 0.6s both;
+    }
+    .footer-brand { margin-bottom: 12px; }
+    .footer-brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #7B1818;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .footer-slogan {
+      font-size: 14px;
+      font-weight: 600;
+      color: #C62828;
+      letter-spacing: 2px;
+      padding: 4px 20px;
+      background: linear-gradient(135deg, rgba(198,40,40,0.04), rgba(212,167,74,0.06));
+      border: 1px solid rgba(198,40,40,0.08);
+      border-radius: 20px;
+      display: inline-block;
+    }
+    .footer-divider {
+      width: 40px; height: 2px;
+      background: linear-gradient(90deg, transparent, #D4A74A, transparent);
+      margin: 0 auto 16px;
+    }
+    .footer-addr {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      color: #6B4C3B;
+      line-height: 1.7;
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      background: #FDF8F5;
+      border-radius: 10px;
+      width: 100%;
+      border: 1px solid #F0E6DE;
+    }
+    .footer-addr-icon {
+      flex-shrink: 0;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+    .footer-addr-text {
+      flex: 1;
+      text-align: left;
+    }
+    .footer-addr-label {
+      font-size: 10px;
+      color: #A0806E;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+      font-weight: 500;
+    }
+    .footer-addr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 10px;
+      padding: 6px 14px;
+      background: linear-gradient(135deg, #7B1818, #C62828);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: transform 0.15s;
+    }
+    .footer-addr-btn:active { transform: scale(0.96); }
+    .footer-copy {
+      width: 100%;
+      padding-top: 12px;
+      border-top: 1px solid #F0E6DE;
+      font-size: 10px;
+      color: #A0806E;
+    }
+
+    .modal-mask {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.45);
+      z-index: 999;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-mask.show { display: flex; }
+    .modal-content {
+      width: 375px;
+      background: #FFFFFF;
+      border-radius: 20px 20px 0 0;
+      padding: 22px 24px 30px;
+      animation: modalUp 0.3s ease-out;
+    }
+    @keyframes modalUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .modal-title { font-size: 17px; font-weight: 600; color: #2C1810; }
+    .modal-close {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: #F0F2F5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      color: #6B4C3B;
+      border: none;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-label { font-size: 13px; color: #2C1810; font-weight: 500; margin-bottom: 6px; display: block; }
+    .form-label .req { color: #E53935; }
+    .form-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      background: #FDF5F5;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #2C1810;
+      border: 1.5px solid transparent;
+      outline: none;
+    }
+    .form-input:focus { border-color: #C62828; background: #FFFFFF; }
+    .modal-actions { display: flex; gap: 12px; margin-top: 20px; }
+    .btn-cancel {
+      flex: 1;
+      height: 42px;
+      background: #F0F2F5;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+      color: #6B4C3B;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-submit {
+      flex: 2;
+      height: 42px;
+      background: linear-gradient(135deg, #7B1818, #C62828);
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+      color: #FFFFFF;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .demo-badge {
+      text-align: center;
+      padding: 10px;
+      font-size: 11px;
+      color: #A0806E;
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone-frame">
+
+  <div class="status-bar">
+    <span class="status-time">18:55</span>
+    <span class="status-icons">📶 📶 🔋</span>
+  </div>
+
+  <div class="nav-bar">
+    <span class="nav-title">伯韬&amp;旗赛 · 5周年庆</span>
+  </div>
+
+  <div class="content">
+    <div class="particles">
+      <div class="particle p1"></div>
+      <div class="particle p2"></div>
+      <div class="particle p3"></div>
+      <div class="particle p4"></div>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-circle hc1"></div>
+      <div class="hero-circle hc2"></div>
+      <div class="hero-circle hc3"></div>
+
+      <div class="anniversary-badge">
+        <span class="anniv-num">5</span>
+        <span class="anniv-text">周 年 庆</span>
+      </div>
+      <div class="invite-label">— 邀 请 函 —</div>
+      <div class="hero-title">伯韬生物 &amp; 旗赛生物</div>
+      <div class="hero-slogan">风雨5年相伴，携手共拓未来</div>
+      <div class="hero-divider">
+        <div class="div-line"></div>
+        <div class="div-diamond"></div>
+        <div class="div-line"></div>
+      </div>
+      <div class="hero-quote">致初心 · 敬未来 · 共赴下一个五年</div>
+
+      <div class="wave-area">
+        <svg viewBox="0 0 1200 80" preserveAspectRatio="none" style="position:absolute;bottom:0;width:200%;height:100%;">
+          <path d="M0,40 C300,80 600,0 900,40 C1050,60 1150,50 1200,40 L1200,80 L0,80 Z" fill="#FDF5F5" opacity="0.9"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ===== 倒计时 ===== -->
+    <div class="countdown-card">
+      <div class="cd-title">距 年 会 开 始</div>
+      <div class="cd-grid" id="countdown">
+        <div class="cd-item">
+          <div class="cd-num" id="days">00</div>
+          <div class="cd-label">天</div>
+        </div>
+        <div class="cd-colon">:</div>
+        <div class="cd-item">
+          <div class="cd-num" id="hours">00</div>
+          <div class="cd-label">时</div>
+        </div>
+        <div class="cd-colon">:</div>
+        <div class="cd-item">
+          <div class="cd-num" id="minutes">00</div>
+          <div class="cd-label">分</div>
+        </div>
+        <div class="cd-colon">:</div>
+        <div class="cd-item">
+          <div class="cd-num" id="seconds">00</div>
+          <div class="cd-label">秒</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 公司风采 ===== -->
+    <div class="gallery-card">
+      <div class="gallery-header">
+        <div class="gallery-icon-box">📸</div>
+        <div class="gallery-title">公司风采</div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="images/qisai-building.jpg" alt="旗赛大楼">
+        </div>
+        <div class="gallery-item">
+          <img src="images/gallery-4.jpg" alt="公司风采4">
+        </div>
+        <div class="gallery-item">
+          <img src="images/gallery-2.jpg" alt="公司风采2">
+        </div>
+        <div class="gallery-item">
+          <img src="images/gallery-3.jpeg" alt="公司风采3">
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 活动详情 ===== -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon-box">📅</div>
+        <div class="card-title">活动详情</div>
+      </div>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-icon">📌</div>
+          <div class="info-content">
+            <div class="info-val">2026年5月22日（星期五）</div>
+            <div class="info-label">年会日期</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">⏰</div>
+          <div class="info-content">
+            <div class="info-val">09:00 - 13:00</div>
+            <div class="info-label">年会时间</div>
+          </div>
+        </div>
+        <div class="info-item loc" onclick="window.open('https://uri.amap.com/search?query=%E6%AD%A6%E6%B1%89%E7%B2%BE%E5%87%86%E5%8C%BB%E7%96%97%E4%BA%A7%E4%B8%9A%E5%9F%BA%E5%9C%B0%E5%8C%97%E5%8C%BA','_blank')">
+          <div class="info-icon">🏢</div>
+          <div class="info-content">
+            <div class="info-val">旗赛生物</div>
+            <div class="info-label">湖北省武汉市江夏区豹澥街道高科园三路9号<br>武汉精准医疗产业基地北区-11栋3层 点击导航 →</div>
+          </div>
+        </div>
+        <div class="info-item loc" onclick="window.open('https://uri.amap.com/search?query=%E6%AD%A6%E6%B1%89%E5%AE%B4%E6%A8%BD%E5%BA%AD%E6%85%A7%E8%B0%B7%E5%A4%A7%E5%8E%A6%E5%BA%97','_blank')">
+          <div class="info-icon">🍽️</div>
+          <div class="info-content">
+            <div class="info-val">武汉宴樽庭（慧谷大厦店）</div>
+            <div class="info-label">湖北省武汉市洪山区高新大道768号慧谷大厦1-3层 点击导航 →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 关于5周年庆 ===== -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon-box">🎯</div>
+        <div class="card-title">关于5周年庆</div>
+      </div>
+      <div class="about-text">
+        诚挚邀请您莅临伯韬生物 & 旗赛生物「五周年庆盛典」。五年风雨兼程，我们深耕生物医药科研服务与细胞生物学领域，从初创到行业标杆，每一步成长都离不开您的支持与信任。值此五周年之际，我们以一场盛大的年会，致敬每一位同行者，携手共拓更加广阔的未来。
+      </div>
+      <div class="tags">
+        <span class="tag">五周年庆典</span>
+        <span class="tag">感恩同行</span>
+        <span class="tag">颁奖盛典</span>
+        <span class="tag">幸运抽奖</span>
+      </div>
+    </div>
+
+    <!-- ===== 5周年庆流程 ===== -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon-box">📋</div>
+        <div class="card-title">5周年庆流程</div>
+      </div>
+      <div class="agenda" id="agendaContainer"></div>
+    </div>
+
+    <!-- ===== 重要嘉宾 ===== -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon-box">🎤</div>
+        <div class="card-title">重要嘉宾</div>
+      </div>
+      <div class="guest-list">
+        <div class="guest-item">
+          <div class="guest-avatar">王</div>
+          <div>
+            <div class="guest-name">王翔</div>
+            <div class="guest-title">伯韬生物 总经理</div>
+          </div>
+        </div>
+        <div class="guest-item">
+          <div class="guest-avatar">张</div>
+          <div>
+            <div class="guest-name">张总</div>
+            <div class="guest-title">伯韬生物 副总经理</div>
+          </div>
+        </div>
+        <div class="guest-item">
+          <div class="guest-avatar">李</div>
+          <div>
+            <div class="guest-name">李总</div>
+            <div class="guest-title">旗赛生物 运营总监</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RSVP ===== -->
+    <div class="rsvp-section">
+      <div class="rsvp-bg"></div>
+      <div class="rsvp-inner">
+        <div class="rsvp-badge">RSVP</div>
+        <div class="rsvp-title">报名参会</div>
+        <div class="rsvp-desc">席位有限，请尽早确认。完成报名后我们将为您预留专属席位及伴手礼。</div>
+
+        <div class="rsvp-form" id="rsvpForm">
+          <div class="rsvp-form-item">
+            <label class="rsvp-form-label">姓名 <span class="form-required">*</span></label>
+            <input class="rsvp-form-input" id="inputName" placeholder="请输入您的姓名">
+          </div>
+          <div class="rsvp-form-item">
+            <label class="rsvp-form-label">电话 <span class="form-required">*</span></label>
+            <input class="rsvp-form-input" id="inputPhone" type="tel" maxlength="11" placeholder="请输入您的手机号">
+          </div>
+          <div class="rsvp-form-item">
+            <label class="rsvp-form-label">人数 <span class="form-required">*</span></label>
+            <input class="rsvp-form-input" id="inputCount" type="number" placeholder="请输入参会人数">
+          </div>
+          <div class="rsvp-form-item">
+            <label class="rsvp-form-label">单位</label>
+            <input class="rsvp-form-input" id="inputCompany" placeholder="请输入您的单位/机构">
+          </div>
+        </div>
+
+        <button class="rsvp-btn" id="rsvpBtn" onclick="submitForm()">立即报名 →</button>
+        <div id="registeredBadge" style="display:none;">
+          <div class="registered-badge">
+            <div class="registered-check">✓</div>
+            <span class="registered-text">已报名成功</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 联系方式 ===== -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon-box">📞</div>
+        <div class="card-title">联系我们</div>
+      </div>
+      <div class="contact-list">
+        <div class="contact-item" onclick="alert('拨打：139-XXXX-XXXX')">
+          <div class="c-icon">📞</div>
+          <div class="c-detail"><div class="c-label">联系电话</div><div class="c-value">139-XXXX-XXXX</div></div>
+          <div class="c-action">拨打</div>
+        </div>
+        <div class="contact-item" onclick="copyText('139xxxxxxxx')">
+          <div class="c-icon">💬</div>
+          <div class="c-detail"><div class="c-label">官方微信</div><div class="c-value">139xxxxxxxx</div></div>
+          <div class="c-action">复制</div>
+        </div>
+      </div>
+      <div class="contact-person">年会联系人：<strong>年会筹备组</strong></div>
+    </div>
+
+    <!-- ===== 底部 ===== -->
+    <div class="footer-card">
+      <div class="footer-brand">
+        <div class="footer-brand-name">伯韬生物 · 旗赛生物</div>
+      </div>
+      <div class="footer-slogan">风雨5年相伴，携手共拓未来</div>
+      <div class="footer-divider"></div>
+      <div class="footer-addr">
+        <span class="footer-addr-icon">📍</span>
+        <div class="footer-addr-text">
+          <div class="footer-addr-label">公司地址</div>
+          湖北省武汉市江夏区豹澥街道高科园三路9号<br>武汉精准医疗产业基地北区-11栋3层
+          <button class="footer-addr-btn" onclick="window.open('https://uri.amap.com/search?query=%E6%AD%A6%E6%B1%89%E7%B2%BE%E5%87%86%E5%8C%BB%E7%96%97%E4%BA%A7%E4%B8%9A%E5%9F%BA%E5%9C%B0%E5%8C%97%E5%8C%BA','_blank')">🗺️ 高德地图导航</button>
+        </div>
+      </div>
+      <div class="footer-copy">© 2026 伯韬生物 &amp; 旗赛生物. All rights reserved.</div>
+    </div>
+
+    <div class="demo-badge">⬆️ 小程序实际效果预览 ⬆️</div>
+  </div>
+</div>
+
+<script>
+  // 倒计时
+  function updateCountdown() {
+    const target = new Date('2026/5/22 09:00:00').getTime();
+    const now = Date.now();
+    let diff = target - now;
+    if (diff < 0) diff = 0;
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('days').textContent = String(d).padStart(2,'0');
+    document.getElementById('hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+    document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // 议程
+  const agendaData = [
+    { time:'09:00-10:00', title:'莅临伯韬&amp;旗赛 · 自由交流', sub:'签到入场，精美茶歇', type:'sign' },
+    { time:'10:00-11:00', title:'参观公司', sub:'参观实验室及办公环境，感受企业科研文化', type:'talk' },
+    { time:'11:00-11:30', title:'移步酒店', type:'break' },
+    { time:'11:30-12:30', title:'宴会时刻', sub:'结交好友，把酒言欢', type:'dinner' },
+    { time:'12:30-13:00', title:'合影留念', sub:'携手未来，相约下一个5年', type:'end' }
+  ];
+
+  const container = document.getElementById('agendaContainer');
+  agendaData.forEach((item, i) => {
+    const isSimple = ['sign','break','lunch'].includes(item.type);
+    const div = document.createElement('div');
+    div.className = 'agenda-item';
+    div.innerHTML = `
+      <div class="agenda-tl">
+        <div class="tl-dot ${item.type}"></div>
+        ${i < agendaData.length - 1 ? '<div class="tl-line"></div>' : ''}
+      </div>
+      <div class="agenda-c">
+        <div class="agenda-time">${item.time}</div>
+        <div class="agenda-title${isSimple ? ' simple' : ''}">${item.title}</div>
+        ${item.sub ? `<div class="agenda-sub">${item.sub}</div>` : ''}
+      </div>
+    `;
+    container.appendChild(div);
+  });
+
+  function submitForm() {
+    const name = document.getElementById('inputName').value.trim();
+    const phone = document.getElementById('inputPhone').value.trim();
+    const count = document.getElementById('inputCount').value.trim();
+    if (!name) { alert('请填写姓名'); return; }
+    if (!phone) { alert('请填写手机号'); return; }
+    if (!count) { alert('请填写参会人数'); return; }
+
+    document.getElementById('rsvpForm').style.display = 'none';
+    document.getElementById('rsvpBtn').style.display = 'none';
+    document.getElementById('registeredBadge').style.display = 'block';
+    alert('✅ 报名成功！年会筹备组将尽快与您联系确认。');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert('✅ 已复制：' + text);
+      });
+    } else {
+      alert('已复制：' + text);
+    }
+  }
+
+  // ===== 背景音乐控制 =====
+  let musicPlaying = true;
+  function toggleMusic() {
+    const bgm = document.getElementById('bgm');
+    const btn = document.getElementById('musicToggle');
+    if (musicPlaying) {
+      bgm.pause();
+      btn.textContent = '🎵';
+      btn.classList.remove('playing');
+      btn.title = '播放音乐';
+    } else {
+      bgm.volume = 0.35;
+      bgm.play().catch(() => {});
+      btn.textContent = '⏸️';
+      btn.classList.add('playing');
+      btn.title = '暂停音乐';
+    }
+    musicPlaying = !musicPlaying;
+  }
+</script>
+
+  <!-- ===== 背景音乐 ===== -->
+  <audio id="bgm" loop autoplay preload="auto" volume="0.3">
+    <source src="images/yawarakana-hikari.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-toggle playing" id="musicToggle" onclick="toggleMusic()" title="暂停音乐">⏸️</button>
+
+</body>
+</html>

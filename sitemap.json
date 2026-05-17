@@ -1,0 +1,9 @@
+{
+  "desc": "旗赛生物邀请函小程序 - sitemap配置",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

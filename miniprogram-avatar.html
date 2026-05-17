@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  width: 144px; height: 144px;
+  overflow: hidden;
+  background: #c4121a;
+  display: flex; align-items: center; justify-content: center;
+}
+.avatar {
+  width: 144px; height: 144px;
+  background: linear-gradient(160deg, #d42026 0%, #b80f16 50%, #9a0a10 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+/* 柔光纹理 */
+.avatar::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.12) 0%, transparent 50%),
+    radial-gradient(circle at 75% 70%, rgba(255,180,100,0.08) 0%, transparent 50%);
+}
+/* 红包主体 */
+.envelope {
+  width: 114px; height: 126px;
+  background: linear-gradient(160deg, #e82a30 0%, #c4121a 30%, #a00d14 60%, #7a080d 100%);
+  border-radius: 10px 10px 12px 12px;
+  position: relative;
+  z-index: 1;
+  box-shadow:
+    0 0 0 2px rgba(255,200,130,0.25),
+    0 4px 16px rgba(80,5,10,0.5),
+    inset 0 2px 0 rgba(255,255,255,0.15);
+}
+/* 红包封口三角 */
+.envelope::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 54px;
+  background: linear-gradient(170deg, #f0353c 0%, #d42026 40%, #a00d14 100%);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  border-radius: 10px 10px 0 0;
+  box-shadow: inset 0 -2px 4px rgba(0,0,0,0.15);
+}
+/* 封口三角暗面 */
+.envelope::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 54px;
+  background: linear-gradient(170deg,
+    transparent 0%,
+    rgba(0,0,0,0.06) 60%,
+    rgba(0,0,0,0.15) 100%);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  border-radius: 10px 10px 0 0;
+}
+/* 文字容器 */
+.text-wrap {
+  position: absolute; z-index: 2;
+  inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 1px;
+  padding-bottom: 12px;
+}
+/* 第一行：5 + th */
+.line-1 {
+  display: flex; align-items: flex-start;
+}
+/* 烫金 "5" */
+.gold-text {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 48px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -1px;
+  background: linear-gradient(180deg,
+    #fef0a0 0%,
+    #e8c84a 15%,
+    #d4a820 30%,
+    #fef0a0 42%,
+    #c99818 55%,
+    #e8c84a 68%,
+    #fef0a0 80%,
+    #b8860b 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 1px 1px rgba(139,90,0,0.6)) drop-shadow(0 2px 2px rgba(80,50,0,0.25));
+  line-height: 1;
+}
+/* 烫金 "th" — 右上角 */
+.gold-th {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 700;
+  position: relative;
+  top: 10px;
+  left: -2px;
+  background: linear-gradient(180deg,
+    #fef0a0 0%,
+    #d4a820 40%,
+    #fef0a0 60%,
+    #b8860b 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 1px 0 rgba(139,90,0,0.5));
+  line-height: 1;
+}
+.gold-sub {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: linear-gradient(180deg,
+    #fef0a0 0%,
+    #d4a820 40%,
+    #fef0a0 60%,
+    #b8860b 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 1px 0 rgba(139,90,0,0.5));
+  line-height: 1;
+}
+</style>
+</head>
+<body>
+<div class="avatar">
+  <div class="envelope">
+    <div class="text-wrap">
+      <div class="line-1">
+        <div class="gold-text">5</div>
+        <div class="gold-th">th</div>
+      </div>
+      <div class="gold-sub">Anniversary</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
